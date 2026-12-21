@@ -1,0 +1,312 @@
+@font-face {
+  font-family: "Amiri Quran";
+  src: url("./fonts/AmiriQuran-1.003.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Keep the Latin UI in its original font; supply an Arabic face for mixed labels. */
+@font-face {
+  font-family: "Amiri Arabic UI";
+  src: url("./fonts/Amiri-Regular-1.003.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --ui-fonts: "Amiri Arabic UI", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bg: #F9F6EE;
+  --surface: #FFFFFF;
+  --surface-soft: #F2ECDD;
+  --emerald: #0E3B2E;
+  --emerald-mid: #165442;
+  --gold: #C59B43;
+  --gold-soft: #F5E7C4;
+  --gold-ink: #6D4E10;
+  --text: #1B2621;
+  --muted: #5A6760;
+  --border: #E0D8C6;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--ui-fonts);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 84px;
+}
+
+.topbar {
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
+  color: #fff;
+  padding: 20px 16px 18px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  box-shadow: 0 8px 24px rgba(14, 59, 46, 0.16);
+}
+
+.topbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #F6E2A6;
+  letter-spacing: 0.2px;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.install-btn {
+  background: var(--gold);
+  color: #16241E;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.install-btn[hidden] { display: none; }
+
+main {
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding: 0 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.card-hero {
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+input[type="text"], input[type="search"] {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #FFFEFA;
+  font-family: var(--ui-fonts);
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.btn {
+  background: var(--emerald);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  min-height: 44px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--emerald);
+  border: 1.2px solid var(--emerald);
+}
+
+.btn-gold {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  border: 1px solid var(--gold);
+}
+
+.surah-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 9px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.surah-item:hover { border-color: var(--gold); }
+
+.surah-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.surah-meta { flex: 1; }
+.surah-title { font-weight: 700; color: var(--emerald); font-size: 1rem; }
+.surah-sub { font-size: 0.82rem; color: var(--muted); }
+.surah-ar {
+  direction: rtl;
+  text-align: right;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--emerald);
+  font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif;
+}
+
+.ayah-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.reader-playback {
+  position: sticky;
+  top: max(0px, env(safe-area-inset-top));
+  z-index: 5;
+  padding: 12px 16px;
+}
+
+.reader-playback p { margin: 0 0 8px; }
+.reader-playback button[hidden] { display: none; }
+.ayah-card[data-playing] { outline: 2px solid var(--emerald); outline-offset: -2px; }
+
+.ayah-ar {
+  direction: rtl;
+  text-align: right;
+  font-size: 1.65rem;
+  line-height: 2.1;
+  color: var(--emerald);
+  margin: 8px 0 12px;
+  font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+
+.ayah-de {
+  font-size: 1rem;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.prayer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--surface-soft);
+}
+
+.prayer-row:last-child { border-bottom: none; }
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  z-index: 20;
+}
+
+.nav-btn {
+  flex: 1;
+  max-width: 160px;
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  background: var(--gold-soft);
+  color: var(--emerald);
+}
+
+.section[hidden] { display: none; }
+
+.muted { color: var(--muted); font-size: 0.88rem; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 0.84rem;
+  cursor: pointer;
+  min-height: 38px;
+}

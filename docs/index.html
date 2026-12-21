@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E3B2E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nur Al-Quran" />
+  <meta name="description" content="Nur Al-Quran — Alle 114 Suren auf Arabisch mit deutscher Übersetzung und Audio-Rezitation." />
+  <title>Nur Al-Quran · Koran auf Arabisch und Deutsch</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preload" href="./fonts/AmiriQuran-1.003.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="./styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="Nur Al-Quran Icon" />
+        <div>
+          <h1>Nur Al-Quran</h1>
+          <p>Koran auf Arabisch und Deutsch · Audio-Rezitation</p>
+        </div>
+      </div>
+      <button id="installBtn" class="install-btn" hidden>Installieren</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUREN & LESER -->
+    <section id="tab-quran" class="section">
+      <div id="surah-list-view">
+        <div class="card">
+          <div class="input-row">
+            <input id="surahSearch" type="search" dir="auto" placeholder="Sure suchen (z. B. Al-Fatiha, 36, Ya-Sin)…" aria-label="Sure suchen" />
+          </div>
+        </div>
+        <div id="surahList" class="muted">Lade alle 114 Suren…</div>
+      </div>
+
+      <div id="surah-reader-view" hidden>
+        <div class="card">
+          <div class="input-row" style="align-items:center; justify-content:space-between;">
+            <button id="backToSurahs" class="btn btn-outline">← Alle Suren</button>
+            <strong id="readerTitle" style="color:var(--emerald);"></strong>
+          </div>
+        </div>
+        <div id="readerPlayback" class="card reader-playback" hidden>
+          <p id="readerPlaybackStatus" class="muted" role="status" aria-live="polite"></p>
+          <div class="input-row">
+            <button id="readerPlaybackToggle" class="btn" type="button">Pause</button>
+            <button id="readerPlaybackStop" class="btn btn-outline" type="button">Stopp</button>
+          </div>
+        </div>
+        <div id="ayahContainer" class="muted">Lade Verse…</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: APP & INFO -->
+    <section id="tab-info" class="section" hidden>
+      <div class="card">
+        <h3 style="margin:0 0 8px; color:var(--emerald);">Als App installieren (PWA)</h3>
+        <p class="muted" style="margin-top:0;">
+          <strong>Android (Chrome):</strong> Tippe oben auf <em>„Installieren“</em> oder im Menü auf <em>„Zum Startbildschirm hinzufügen“</em>.<br />
+          <strong>iPhone / iPad (Safari):</strong> Tippe auf <em>Teilen</em> → <em>„Zum Home-Bildschirm“</em>.
+        </p>
+        <button id="installBtnSecondary" class="btn" hidden>Nur Al-Quran jetzt installieren</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px; color:var(--emerald);">Rechtliches &amp; Google Play</h3>
+        <div class="input-row">
+          <a class="btn btn-outline" href="./privacy.html">Datenschutzerklärung</a>
+          <a class="btn btn-outline" href="./delete-account.html">Konto &amp; Daten löschen</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+    <button class="nav-btn active" data-tab="quran">Suren</button>
+    <button class="nav-btn" data-tab="info">App &amp; Info</button>
+  </nav>
+
+  <script src="./app.js?v=5"></script>
+</body>
+</html>
